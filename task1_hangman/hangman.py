@@ -1,3 +1,5 @@
+import random
+from pathlib import Path
 GALLOWS = [
     r"""
   +---+
@@ -50,7 +52,22 @@ GALLOWS = [
 =========""",
 ]
 
-word = "python"
+word_file = Path(__file__).parent / "words.txt"
+
+if not word_file.exists():
+    print("words.txt is missing. Put it next to hangman.py.")
+    raise SystemExit
+
+words = []
+for w in word_file.read_text().lower().split():
+    if w.isalpha() and 5 <= len(w) <= 9:
+        words.append(w)
+
+if not words:
+    print("words.txt has no words of 5 to 9 letters.")
+    raise SystemExit
+
+word = random.choice(words)
 guessed = set()
 lives = 6
 
