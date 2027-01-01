@@ -1,8 +1,61 @@
+GALLOWS = [
+    r"""
+  +---+
+  |   |
+      |
+      |
+      |
+=========""",
+    r"""
+  +---+
+  |   |
+  O   |
+      |
+      |
+=========""",
+    r"""
+  +---+
+  |   |
+  O   |
+  |   |
+      |
+=========""",
+    r"""
+  +---+
+  |   |
+  O   |
+ /|   |
+      |
+=========""",
+    r"""
+  +---+
+  |   |
+  O   |
+ /|\  |
+      |
+=========""",
+    r"""
+  +---+
+  |   |
+  O   |
+ /|\  |
+ /    |
+=========""",
+    r"""
+  +---+
+  |   |
+  O   |
+ /|\  |
+ / \  |
+=========""",
+]
+
 word = "python"
 guessed = set()
 lives = 6
 
 while lives > 0:
+    print(GALLOWS[6 - lives])
     for letter in word:
         if letter in guessed:
             print(letter, end=" ")
@@ -29,4 +82,5 @@ while lives > 0:
         break
 
 if lives == 0:
+    print(GALLOWS[6])
     print("You lost! The word was", word)
