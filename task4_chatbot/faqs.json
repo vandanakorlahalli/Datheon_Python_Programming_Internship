@@ -1,0 +1,34 @@
+{
+  "greetings": [
+    "hello",
+    "hi",
+    "hey",
+    "good morning",
+    "good afternoon"
+  ],
+  "faqs": [
+    {
+      "question": "What are your hours of operation?",
+      "answer": "We operate Monday through Friday from 9:00 AM to 6:00 PM IST."
+    },
+    {
+      "question": "How do I submit my internship project?",
+      "answer": "You can submit your public GitHub repository link through your Student Workspace."
+    },
+    {
+      "question": "When will I receive my certificate?",
+      "answer": "Certificates are reviewed and issued within 3-5 business days after your code review."
+    }
+    ,
+    {"question": "How many tasks must I complete?", "answer": "Complete at least 4 of the 8 tasks."},
+    {"question": "What is the deadline?", "answer": "My deadline is 26 January 2027."},
+    {"question": "How long is the internship?", "answer": "The internship lasts 4 weeks."},
+    {"question": "Is there any fee?", "answer": "The Standard internship is free."},
+    {"question": "Which Python version is needed?", "answer": "Use Python 3.10 or newer."},
+    {"question": "Can I upload a ZIP file?", "answer": "No. Upload your files and folders directly."},
+    {"question": "Should the repository be public?", "answer": "Yes, reviewers must be able to open it."},
+    {"question": "What should the README contain?", "answer": "The tasks, how to run them, sample output and what you learned."},
+    {"question": "How is the project scored?", "answer": "Features 35%, structure 25%, clean code 20%, input checks 20%."},
+    {"question": "Where can I get help?", "answer": "Email evaluation@datheon.in."}
+  ]
+}
