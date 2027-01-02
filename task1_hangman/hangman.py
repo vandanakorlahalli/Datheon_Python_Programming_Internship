@@ -67,6 +67,13 @@ if not words:
     print("words.txt has no words of 5 to 9 letters.")
     raise SystemExit
 
+def show_word(word, guessed):
+    for letter in word:
+        if letter in guessed:
+            print(letter, end=" ")
+        else:
+            print("_", end=" ")
+    print()
 def play(words):
     word = random.choice(words)
     guessed = set()
@@ -74,12 +81,7 @@ def play(words):
 
     while lives > 0:
         print(GALLOWS[6 - lives])
-        for letter in word:
-            if letter in guessed:
-                print(letter, end=" ")
-            else:
-                print("_", end=" ")
-        print()
+        show_word(word, guessed)
 
         guess = input("Guess a letter: ").strip().lower()
         if len(guess) != 1 or not guess.isalpha():
