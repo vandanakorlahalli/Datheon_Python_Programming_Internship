@@ -67,37 +67,46 @@ if not words:
     print("words.txt has no words of 5 to 9 letters.")
     raise SystemExit
 
-word = random.choice(words)
-guessed = set()
-lives = 6
+def play(words):
+    word = random.choice(words)
+    guessed = set()
+    lives = 6
 
-while lives > 0:
-    print(GALLOWS[6 - lives])
-    for letter in word:
-        if letter in guessed:
-            print(letter, end=" ")
-        else:
-            print("_", end=" ")
-    print()
+    while lives > 0:
+        print(GALLOWS[6 - lives])
+        for letter in word:
+            if letter in guessed:
+                print(letter, end=" ")
+            else:
+                print("_", end=" ")
+        print()
 
-    guess = input("Guess a letter: ").strip().lower()
-    if len(guess) != 1 or not guess.isalpha():
-        print("Please type one letter.")
-        continue
+        guess = input("Guess a letter: ").strip().lower()
+        if len(guess) != 1 or not guess.isalpha():
+            print("Please type one letter.")
+            continue
 
-    if guess in guessed:
-        print("You already tried that letter.")
-        continue
-    guessed.add(guess)
+        if guess in guessed:
+            print("You already tried that letter.")
+            continue
+        guessed.add(guess)
 
-    if guess not in word:
-        lives = lives - 1
-        print("Wrong! Lives left:", lives)
+        if guess not in word:
+            lives = lives - 1
+            print("Wrong! Lives left:", lives)
 
-    if set(word) <= guessed:
-        print("You won! The word was", word)
+        if set(word) <= guessed:
+            print("You won! The word was", word)
+            break
+
+    if lives == 0:
+        print(GALLOWS[6])
+        print("You lost! The word was", word)
+
+
+while True:
+    play(words)
+    again = input("Play again? (y/n): ").strip().lower()
+    if again != "y":
+        print("Goodbye!")
         break
-
-if lives == 0:
-    print(GALLOWS[6])
-    print("You lost! The word was", word)
